@@ -62,9 +62,18 @@ PyWeatherAPICall/
 
 ## Configuración de la API key
 
-La aplicación utiliza la API de Weatherbit (`http://api.weatherbit.io/v2.0/current`), que requiere una API key.
+La aplicación utiliza la API de Weatherbit (`http://api.weatherbit.io/v2.0/current`), que requiere una API key. La key se obtiene desde la variable de entorno `WEATHERBIT_API_KEY` y no debe versionarse en el repositorio.
 
-> ⚠️ **Nota de seguridad:** actualmente la API key está escrita directamente en `app.py`. Se recomienda moverla a una variable de entorno (por ejemplo, usando `os.environ.get("WEATHERBIT_API_KEY")`) y no versionarla en el repositorio.
+```bash
+export WEATHERBIT_API_KEY="tu-api-key"
+```
+
+En Windows (PowerShell):
+```powershell
+$env:WEATHERBIT_API_KEY = "tu-api-key"
+```
+
+En el despliegue en Azure Web App, la variable debe configurarse como *Application Setting* en el portal de Azure.
 
 ## Despliegue
 

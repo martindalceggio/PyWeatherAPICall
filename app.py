@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, render_template
 import requests
 import json
@@ -6,7 +8,7 @@ app = Flask(__name__)
 
 # WeatherBit API endpoint and API key
 api_endpoint = "http://api.weatherbit.io/v2.0/"
-api_key = "7993abaeb9a0423f931813215ee14f2a"  # Replace with your actual API key
+api_key = os.environ["WEATHERBIT_API_KEY"]
 
 #Version solo current weather
 # Function to get current weather data
